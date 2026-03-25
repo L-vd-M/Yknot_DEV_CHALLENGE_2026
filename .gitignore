@@ -40,3 +40,6 @@ env/
 # Coverage
 coverage/
 .nyc_output/
+
+# Personal notes and resources (not part of the project submission)
+Personal_Docs_and_Resources/
