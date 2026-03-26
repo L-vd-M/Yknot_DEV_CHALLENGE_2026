@@ -41,5 +41,4 @@ env/
 coverage/
 .nyc_output/
 
-# Code directory has its own git repo — tracked separately
-Code/
+# Code/ is a nested git repository tracked as a git submodule reference
