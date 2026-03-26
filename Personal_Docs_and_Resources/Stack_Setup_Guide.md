@@ -800,64 +800,35 @@ convex/
 
 ## 8. Recommended VS Code Extensions
 
-### Essential — TypeScript & Autocompletion
-
-| Extension | ID | Why |
-|---|---|---|
-| **ESLint** | `dbaeumer.vscode-eslint` | Inline linting as you type |
-| **Prettier** | `esbenp.prettier-vscode` | Auto-format on save |
-| **TypeScript Importer** | `pmneo.tsimporter` | Auto-imports TypeScript symbols as you type |
-| **Path Intellisense** | `christian-kohler.path-intellisense` | Autocompletes file paths in imports |
-| **Pretty TypeScript Errors** | `yoavbls.pretty-ts-errors` | Makes TypeScript errors human-readable |
+> **Status key:** ✅ Already installed · ⬜ Recommended — not yet installed
 
 ---
 
-#### ESLint
-**ID:** `dbaeumer.vscode-eslint`
+### Priority Order — Install in This Sequence
 
-Integrates ESLint directly into VS Code. As you type, it underlines code that violates your project's linting rules (unused variables, incorrect hook usage, accessibility issues, etc.) and shows the exact rule name so you know what to fix. Works with the `eslint.config.js` / `.eslintrc` that Next.js generates automatically. Errors appear both inline and in the **Problems** panel.
-
----
-
-#### Prettier — Code Formatter
-**ID:** `esbenp.prettier-vscode`
-
-Automatically reformats your code every time you save a file. Handles consistent indentation, quote style, trailing commas, and line length across TypeScript, TSX, CSS, JSON, and Markdown. Eliminates all manual formatting work. Configure it as the default formatter in VS Code settings and enable **Format on Save** — after that you never think about formatting again.
-
-> **Setup tip:** Add a `.prettierrc` to your project root to pin settings (e.g. `"singleQuote": true`), so all contributors use the same style.
-
----
-
-#### TypeScript Importer
-**ID:** `pmneo.tsimporter`
-
-Watches all TypeScript files in your project and builds an index of every exported symbol. When you start typing a component name, function, or type that exists somewhere in your codebase, it suggests an auto-import and adds the correct `import` statement at the top of the file automatically. Eliminates the manual step of writing import paths from memory.
-
----
-
-#### Path Intellisense
-**ID:** `christian-kohler.path-intellisense`
-
-Provides autocomplete for file system paths inside string literals and import statements. When you type `"./` or `"@/`, it shows a dropdown of matching files and folders in your project. Prevents typos in import paths and works with the `@/*` alias configured by `create-next-app`.
+| Priority | Extension | ID | Status | Category |
+|---|---|---|---|---|
+| 1 | **Tailwind CSS IntelliSense** | `bradlc.vscode-tailwindcss` | ✅ Installed | Tailwind |
+| 2 | **Pretty TypeScript Errors** | `yoavbls.pretty-ts-errors` | ✅ Installed | TypeScript |
+| 3 | **GitHub Copilot Chat** | `github.copilot-chat` | ✅ Installed | AI |
+| 4 | **Prettier** | `esbenp.prettier-vscode` | ✅ Installed | Formatting |
+| 5 | **TypeScript Importer** | `pmneo.tsimporter` | ✅ Installed | TypeScript |
+| 6 | **Convex Snippets** | `abldxtr.convex-snippets` | ✅ Installed | Convex |
+| 7 | **Convex Navigator** | `gilpenner.convex-navigator` | ✅ Installed | Convex |
+| 8 | **Auto Rename Tag** | `formulahendry.auto-rename-tag` | ✅ Installed | React/JSX |
+| 9 | **Auto Close Tag** | `formulahendry.auto-close-tag` | ✅ Installed | React/JSX |
+| 10 | **ESLint** | `dbaeumer.vscode-eslint` | ⬜ Recommended | Linting |
+| 11 | **Error Lens** | `usernamehw.errorlens` | ⬜ Recommended | Productivity |
+| 12 | **GitLens** | `eamodio.gitlens` | ⬜ Recommended | Git |
+| 13 | **ES7+ React Snippets** | `dsznajder.es7-react-js-snippets` | ⬜ Recommended | React/JSX |
+| 14 | **Path Intellisense** | `christian-kohler.path-intellisense` | ⬜ Recommended | TypeScript |
+| 15 | **Better Comments** | `aaron-bond.better-comments` | ⬜ Recommended | Productivity |
 
 ---
 
-#### Pretty TypeScript Errors
-**ID:** `yoavbls.pretty-ts-errors`
+### ✅ Already Installed
 
-TypeScript's raw error messages are notoriously verbose and hard to parse — especially for generic types and nested objects. This extension reformats those errors with syntax highlighting, indentation, and links to relevant type definitions, making it far faster to understand what went wrong. Particularly useful when working with Convex's generated types and Shadcn component props.
-
----
-
-### Tailwind CSS
-
-| Extension | ID | Why |
-|---|---|---|
-| **Tailwind CSS IntelliSense** | `bradlc.vscode-tailwindcss` | Autocomplete, hover previews, and linting for Tailwind classes — **essential** |
-
----
-
-#### Tailwind CSS IntelliSense ⭐ Essential
+#### 1. Tailwind CSS IntelliSense ⭐ Top Priority
 **ID:** `bradlc.vscode-tailwindcss`
 
 The single most important extension for Tailwind development. Provides:
@@ -870,105 +841,83 @@ Without this, writing Tailwind is largely done from memory. With it, it feels li
 
 ---
 
-### React / Next.js
+#### 2. Pretty TypeScript Errors ⭐ Top Priority
+**ID:** `yoavbls.pretty-ts-errors`
 
-| Extension | ID | Why |
-|---|---|---|
-| **ES7+ React/Redux/React-Native snippets** | `dsznajder.es7-react-js-snippets` | Type `rafce` → full functional component scaffold |
-| **Auto Rename Tag** | `formulahendry.auto-rename-tag` | Renames matching JSX/HTML tag when you rename one end |
-| **Auto Close Tag** | `formulahendry.auto-close-tag` | Auto-closes JSX/HTML tags |
+TypeScript's raw error messages are notoriously verbose and hard to parse — especially for generic types and nested objects. This extension reformats those errors with syntax highlighting, indentation, and links to relevant type definitions, making it far faster to understand what went wrong. Particularly useful when working with Convex's generated types and Shadcn component props.
 
 ---
 
-#### ES7+ React/Redux/React-Native Snippets
-**ID:** `dsznajder.es7-react-js-snippets`
+#### 3. GitHub Copilot Chat
+**ID:** `github.copilot-chat`
 
-A collection of keyboard shortcuts that expand into full code blocks. The most useful ones for this project:
+Adds a chat panel to VS Code where you can ask questions about your code, request refactors, get explanations of errors, or ask it to generate a whole function from a plain-English description. Unlike inline completions, this is conversational — you can give context, iterate on the answer, and ask follow-up questions. Useful for: debugging Convex action logic, understanding TypeScript errors, and getting quick Next.js routing patterns.
 
-| Shortcut | Expands to |
-|---|---|
-| `rafce` | Arrow function component with named export |
-| `rafc` | Arrow function component (no export) |
-| `useState` | `const [state, setState] = useState()` |
-| `useEffect` | Full `useEffect` with dependency array |
-| `imp` | `import X from 'X'` |
-
-Saves significant time scaffolding new components.
+> **Note:** `github.copilot` (inline completions) is bundled automatically with Copilot Chat — no separate install needed.
 
 ---
 
-#### Auto Rename Tag
+#### 4. Prettier — Code Formatter
+**ID:** `esbenp.prettier-vscode`
+
+Automatically reformats your code every time you save a file. Handles consistent indentation, quote style, trailing commas, and line length across TypeScript, TSX, CSS, JSON, and Markdown. Eliminates all manual formatting work. Configure it as the default formatter in VS Code settings and enable **Format on Save** — after that you never think about formatting again.
+
+> **Setup tip:** Add a `.prettierrc` to your project root to pin settings (e.g. `"singleQuote": true`), so all contributors use the same style.
+
+---
+
+#### 5. TypeScript Importer
+**ID:** `pmneo.tsimporter`
+
+Watches all TypeScript files in your project and builds an index of every exported symbol. When you start typing a component name, function, or type that exists somewhere in your codebase, it suggests an auto-import and adds the correct `import` statement at the top of the file automatically. Eliminates the manual step of writing import paths from memory.
+
+---
+
+#### 6. Convex Snippets
+**ID:** `abldxtr.convex-snippets`
+
+Provides ready-made code snippets for all Convex function types. Shorthand triggers expand into boilerplate `query`, `mutation`, `action`, and `internalAction` handlers, as well as common schema validator patterns (`v.string()`, `v.id()`, `v.optional()`, etc.). Saves typing the same handler scaffolding repeatedly.
+
+---
+
+#### 7. Convex Navigator
+**ID:** `gilpenner.convex-navigator`
+
+Adds IDE navigation support for Convex projects. Lets you jump from a frontend `api.journal.submitEntry` call directly to the mutation definition in `convex/journal.ts`, and vice versa — similar to how "Go to Definition" works for TypeScript symbols. Useful once the codebase grows and you need to trace the full call chain from UI → function → schema.
+
+---
+
+#### 8. Auto Rename Tag
 **ID:** `formulahendry.auto-rename-tag`
 
 When you rename an opening JSX/HTML tag (e.g. change `<div>` to `<section>`), the matching closing tag is updated simultaneously. Prevents the common mistake of updating one end of a tag pair and leaving the other mismatched — which causes runtime errors in JSX.
 
 ---
 
-#### Auto Close Tag
+#### 9. Auto Close Tag
 **ID:** `formulahendry.auto-close-tag`
 
 Automatically inserts the closing tag as soon as you finish typing an opening tag. When you type `<Card>`, it immediately outputs `<Card></Card>` with your cursor positioned between them, ready to add children. Speeds up writing JSX considerably.
 
 ---
 
-### Convex
+### ⬜ Recommended — Not Yet Installed
 
-| Extension | ID | Why |
-|---|---|---|
-| **Convex** | `convex.convex-official` | Syntax highlighting and Convex function awareness |
+#### 10. ESLint
+**ID:** `dbaeumer.vscode-eslint`
 
----
-
-#### Convex
-**ID:** `convex.convex-official`
-
-The official VS Code extension from the Convex team. Provides:
-- **Syntax highlighting** for Convex schema validators (`v.string()`, `v.id()`, etc.)
-- **Type awareness** for Convex-specific APIs (`query`, `mutation`, `action`, `internalAction`)
-- **Dashboard shortcut** — open your Convex dashboard directly from the editor
-- Integrates with the auto-generated types in `convex/_generated/` so your IDE understands the full type chain from schema → function → frontend hook
+Integrates ESLint directly into VS Code. As you type, it underlines code that violates your project's linting rules (unused variables, incorrect hook usage, accessibility issues, etc.) and shows the exact rule name so you know what to fix. Works with the `eslint.config.js` / `.eslintrc` that Next.js generates automatically. Errors appear both inline and in the **Problems** panel.
 
 ---
 
-### AI Autocompletion
+#### 11. Error Lens
+**ID:** `usernamehw.errorlens`
 
-| Extension | ID | Why |
-|---|---|---|
-| **GitHub Copilot** | `github.copilot` | In-line AI code completion (already in use) |
-| **GitHub Copilot Chat** | `github.copilot-chat` | Ask questions about your code inline |
+Moves error and warning messages from the Problems panel directly inline with the code that caused them. Instead of hovering over a red underline to see the message, the full error text appears on the same line in a muted red/yellow colour. Makes it impossible to miss errors as you type — you see the exact message immediately without any extra interaction.
 
 ---
 
-#### GitHub Copilot ⭐ (Already in use)
-**ID:** `github.copilot`
-
-AI-powered inline code completion. Watches what you're typing and suggests completions — ranging from finishing the current line to generating entire functions based on comments or context. For this project it is especially useful for:
-- Boilerplate Convex query/mutation/action handlers
-- Repetitive Tailwind layout patterns
-- TypeScript type definitions
-
-Suggestions appear as grey ghost text — press `Tab` to accept or `Esc` to dismiss.
-
----
-
-#### GitHub Copilot Chat
-**ID:** `github.copilot-chat`
-
-Adds a chat panel to VS Code where you can ask questions about your code, request refactors, get explanations of errors, or ask it to generate a whole function from a plain-English description. Unlike the inline completions, this is conversational — you can give context, iterate on the answer, and ask follow-up questions. Useful for: debugging Convex action logic, understanding TypeScript errors, and getting quick Next.js routing patterns.
-
----
-
-### Git & Productivity
-
-| Extension | ID | Why |
-|---|---|---|
-| **GitLens** | `eamodio.gitlens` | Inline git blame, history, and diff in the editor |
-| **Error Lens** | `usernamehw.errorlens` | Displays errors and warnings inline next to the code |
-| **Better Comments** | `aaron-bond.better-comments` | Colour-codes TODO, FIXME, and note comments |
-
----
-
-#### GitLens
+#### 12. GitLens
 **ID:** `eamodio.gitlens`
 
 Supercharges VS Code's built-in git support. Key features:
@@ -978,18 +927,30 @@ Supercharges VS Code's built-in git support. Key features:
 - **Diff view** — compare any two commits side-by-side
 - **Commit graph** — visual branch/merge history in the Source Control panel
 
-Invaluable for understanding why code was written a certain way and for reviewing your own commit history during the dev challenge.
+---
+
+#### 13. ES7+ React/Redux/React-Native Snippets
+**ID:** `dsznajder.es7-react-js-snippets`
+
+A collection of keyboard shortcuts that expand into full code blocks:
+
+| Shortcut | Expands to |
+|---|---|
+| `rafce` | Arrow function component with named export |
+| `rafc` | Arrow function component (no export) |
+| `useState` | `const [state, setState] = useState()` |
+| `useEffect` | Full `useEffect` with dependency array |
 
 ---
 
-#### Error Lens
-**ID:** `usernamehw.errorlens`
+#### 14. Path Intellisense
+**ID:** `christian-kohler.path-intellisense`
 
-Moves error and warning messages from the Problems panel directly inline with the code that caused them. Instead of hovering over a red underline to see the message, the full error text appears on the same line in a muted red/yellow colour. Makes it impossible to miss errors as you type — you see the exact message immediately without any extra interaction.
+Provides autocomplete for file system paths inside string literals and import statements. When you type `"./` or `"@/`, it shows a dropdown of matching files and folders in your project. Prevents typos in import paths and works with the `@/*` alias configured by `create-next-app`.
 
 ---
 
-#### Better Comments
+#### 15. Better Comments
 **ID:** `aaron-bond.better-comments`
 
 Colour-codes comment prefixes to make different types of notes visually distinct:
@@ -1002,29 +963,19 @@ Colour-codes comment prefixes to make different types of notes visually distinct
 | `// * ` | Green | Highlighted information |
 | `// FIXME:` | Red | Known bugs to fix |
 
-Makes TODO lists inside code far easier to scan. Pairs well with the Todos.md task tracking in this project.
-
 ---
 
-### Install All at Once (fish terminal)
+### Install Remaining Recommended Extensions (fish terminal)
 
 ```fish
+# All already-installed extensions are skipped — install only what's missing:
 code --install-extension dbaeumer.vscode-eslint
-code --install-extension esbenp.prettier-vscode
-code --install-extension pmneo.tsimporter
-code --install-extension christian-kohler.path-intellisense
-code --install-extension yoavbls.pretty-ts-errors
-code --install-extension bradlc.vscode-tailwindcss
-code --install-extension dsznajder.es7-react-js-snippets
-code --install-extension formulahendry.auto-rename-tag
-code --install-extension convex.convex-official
-code --install-extension eamodio.gitlens
 code --install-extension usernamehw.errorlens
+code --install-extension eamodio.gitlens
+code --install-extension dsznajder.es7-react-js-snippets
+code --install-extension christian-kohler.path-intellisense
 code --install-extension aaron-bond.better-comments
-code --install-extension formulahendry.auto-close-tag
 ```
-
-> **Top priority if you install only two:** `bradlc.vscode-tailwindcss` (Tailwind autocomplete) and `yoavbls.pretty-ts-errors` (readable TS errors). These have the highest day-to-day impact for this stack.
 
 ---
 
