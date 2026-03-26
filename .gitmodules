@@ -1,3 +1,7 @@
 [submodule "Code/AI-Powered_Daily_Journal_App"]
 	path = Code/AI-Powered_Daily_Journal_App
 	url = https://github.com/L-vd-M/AI-Powered_Daily_Journal_App.git
+
+[submodule "Code/AI-Powered_Daily_Journal_App_AI-Recommendation"]
+	path = Code/AI-Powered_Daily_Journal_App_AI-Recommendation
+	url = https://github.com/L-vd-M/AI-Powered_Daily_Journal_App_AI-Recommendation.git
